@@ -16,12 +16,14 @@ La aplicación usa el esquema 02-BocchieriDiazLaggerDiaz. Las pruebas utilizan 0
 
 1. Abrir Spring Tools for Eclipse y elegir el workspace habitual.
 2. Usar File → Import → Maven → Existing Maven Projects.
-3. Seleccionar la carpeta daos del repositorio y su pom.xml.
+3. Seleccionar la carpeta `daos` del repositorio o, si se usa el ZIP, descomprimirlo y seleccionar la carpeta `02-BocchieriDiazLaggerDiaz` y su `pom.xml`. El nombre del proyecto Eclipse es `02-BocchieriDiazLaggerDiaz`; la ubicación de la carpeta no necesita cambiar.
 4. Comprobar JavaSE-21 en Project → Properties → Java Build Path. Si hace falta, registrar el JDK 21 en Window → Preferences → Java → Installed JREs.
 5. Ejecutar Maven → Update Project para descargar las dependencias.
 6. En Run → Run Configurations → Spring Boot App, seleccionar com.hogarya.HogarYaApplication.
 7. En la pestaña Environment, agregar DB_USER y DB_PASSWORD con la cuenta local. Se pueden definir desde un gestor de contraseñas o la configuración de ejecución del equipo.
 8. Iniciar con Run y abrir http://localhost:8081/swagger-ui/index.html.
+
+Se distribuyen `.project`, `.classpath` y la configuración del compilador Java 21, sin rutas absolutas del equipo ni configuraciones de ejecución con credenciales. Maven → Update Project regenera las referencias a las dependencias después de importar. Las variables configuradas en PowerShell no se copian automáticamente a la ejecución iniciada desde STS.
 
 El código original utiliza Lombok. Si STS marca como inexistentes getters o constructores y Maven compila correctamente, comprobar la instalación de Lombok para ese STS siguiendo https://projectlombok.org/setup/eclipse. La compilación por Maven procesa las anotaciones con las dependencias del POM.
 
@@ -49,6 +51,14 @@ La raíz http://localhost:8081/ devuelve el nombre y enlaces a documentación. O
 | S03 Incidentes | POST y GET /incidentes, GET /incidentes/{id}, PATCH /incidentes/{id}/estado, GET /incidentes/{id}/historial |
 | S04 Informes | POST y GET /informes-resolucion, GET /informes-resolucion/{id} |
 | Consulta auxiliar | GET /contratos/{id} |
+
+Para emitir una factura mensual con el importe del contrato, el cuerpo mínimo es:
+
+```json
+{"contratoId": 1, "periodo": "2026-12"}
+```
+
+Se omite `importe`; informar 0 es inválido. Un importe positivo explícito corresponde a una factura adicional. Para pagos, `importePagado` es obligatorio e incluye el interés: `importePagado - interes` debe coincidir con el importe de la factura.
 
 Las creaciones responden 201 con Location. Las consultas y cambios exitosos responden 200. Los errores usan ProblemDetail con 400 para datos inválidos, 404 para recursos ausentes y 409 para conflictos de negocio o concurrencia.
 

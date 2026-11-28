@@ -39,3 +39,10 @@ build/
 /daos/docs/PLAN.md
 /daos/docs/GUIA-DIA-01.md
 /daos/docs/privado/
+
+# Metadatos portables del proyecto Eclipse de la Actividad 02.
+!/daos/.project
+!/daos/.classpath
+!/daos/.settings/
+/daos/.settings/*
+!/daos/.settings/org.eclipse.jdt.core.prefs
